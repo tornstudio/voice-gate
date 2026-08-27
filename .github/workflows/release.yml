@@ -1,0 +1,62 @@
+name: Release
+
+# Publishes to npm. Runs on a pushed v* tag, or on demand from the Actions tab.
+#
+# Needs one repository secret, NPM_TOKEN: an npm granular access token with
+# read and write on this package. The token never leaves GitHub's secret store.
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'npm dist-tag'
+        required: false
+        default: 'latest'
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      # Required for npm provenance, which puts a "Built and signed on GitHub
+      # Actions" attestation on the package page.
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          registry-url: 'https://registry.npmjs.org'
+
+      - name: Fail early when the token is missing
+        env:
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          if [ -z "$NPM_TOKEN" ]; then
+            echo "::error::NPM_TOKEN is not set. Add it under Settings > Secrets and variables > Actions."
+            exit 1
+          fi
+
+      - run: npm ci
+
+      # Typecheck, build and the full test suite. prepublishOnly runs these
+      # again during publish; running them here fails the job before anything
+      # reaches the registry.
+      - run: npm run verify
+
+      - name: Check the version is not already published
+        run: |
+          NAME=$(node -p "require('./package.json').name")
+          VERSION=$(node -p "require('./package.json').version")
+          if npm view "$NAME@$VERSION" version >/dev/null 2>&1; then
+            echo "::error::$NAME@$VERSION is already on the registry. Bump the version first."
+            exit 1
+          fi
+          echo "Publishing $NAME@$VERSION"
+
+      - name: Publish
+        run: npm publish --access public --provenance --tag "${{ inputs.tag || 'latest' }}"
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
