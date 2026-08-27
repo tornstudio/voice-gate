@@ -5,7 +5,7 @@ drift, negative definitions, filler words. English and Swedish, zero runtime
 dependencies.
 
 ```bash
-npx voice-gate
+npx @tornstudio/voice-gate
 ```
 
 ## The line it rejects
@@ -43,10 +43,14 @@ spellcheck, a grammar checker and a human read, and give the copy away anyway.
 ## Install
 
 ```bash
-npm install --save-dev voice-gate
+npm install --save-dev @tornstudio/voice-gate
 ```
 
 Node 18.17 or newer. No runtime dependencies.
+
+The package is scoped; the command it installs is not. Inside a project that
+has it, the command is `voice-gate`. To run it once with no install, name the
+scope: `npx @tornstudio/voice-gate`.
 
 ## Use
 
@@ -203,7 +207,7 @@ switched off in the config disappears.
 ## In CI
 
 ```yaml
-- run: npx voice-gate --format github
+- run: npx @tornstudio/voice-gate --format github
 ```
 
 `--format github` writes annotations against the offending lines, so a failure
@@ -212,7 +216,7 @@ lands on the diff. `--format json` gives the whole report to a script.
 ## As a library
 
 ```ts
-import { runVoiceGate, checkSource, resolveConfig } from 'voice-gate';
+import { runVoiceGate, checkSource, resolveConfig } from '@tornstudio/voice-gate';
 
 const report = await runVoiceGate({ cwd: process.cwd() });
 console.log(report.violations, report.filesScanned);

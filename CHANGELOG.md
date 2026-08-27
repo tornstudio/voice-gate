@@ -11,7 +11,7 @@ First public release, extracted from the gate that runs on the Torn Studio site.
   Q&A written by the reader keeps its own voice.
 - Three copy extractors: `prose` for Markdown, `strings` for code, `json` for
   data. Mapped by extension and overridable per project.
-- A CLI: `npx voice-gate`, with `--format` pretty, json or github, `--config`,
+- A CLI: `npx @tornstudio/voice-gate`, installing a `voice-gate` command, with `--format` pretty, json or github, `--config`,
   `--init` and `--quiet`.
 - A typed API: `runVoiceGate`, `checkSource`, `extractCopy`, `collectFiles`,
   `resolveConfig`, `loadConfig`.

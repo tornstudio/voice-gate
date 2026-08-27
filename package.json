@@ -1,5 +1,5 @@
 {
-  "name": "voice-gate",
+  "name": "@tornstudio/voice-gate",
   "version": "0.1.0",
   "description": "Lints marketing copy for the patterns that read as machine-written: first-person drift, negative definitions, filler words. English and Swedish.",
   "keywords": [
