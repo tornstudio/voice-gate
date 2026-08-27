@@ -1,0 +1,7 @@
+{
+  "presets": ["en", "sv"],
+  "include": ["content/**/*.md", "content/**/*.ts"],
+  "exclude": ["content/drafts/**"],
+  "readerVoice": ["^\\s*question:"],
+  "allowPhrases": ["without JavaScript"]
+}

@@ -1,0 +1,69 @@
+{
+  "name": "voice-gate",
+  "version": "0.1.0",
+  "description": "Lints marketing copy for the patterns that read as machine-written: first-person drift, negative definitions, filler words. English and Swedish.",
+  "keywords": [
+    "lint",
+    "linter",
+    "copy",
+    "copywriting",
+    "content",
+    "marketing",
+    "prose",
+    "writing",
+    "style",
+    "styleguide",
+    "voice",
+    "tone",
+    "markdown",
+    "mdx",
+    "i18n",
+    "ci",
+    "ai-writing",
+    "swedish"
+  ],
+  "homepage": "https://torn.studio",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tornstudio/voice-gate.git"
+  },
+  "bugs": {
+    "url": "https://github.com/tornstudio/voice-gate/issues"
+  },
+  "license": "MIT",
+  "author": "Torn Studio (https://torn.studio)",
+  "type": "module",
+  "engines": {
+    "node": ">=18.17"
+  },
+  "bin": {
+    "voice-gate": "dist/cli.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && node -e \"require('fs').chmodSync('dist/cli.js', 0o755)\"",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "verify": "npm run typecheck && npm run build && npm test",
+    "prepublishOnly": "npm run verify"
+  },
+  "devDependencies": {
+    "@types/node": "^22.18.13",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.4"
+  }
+}
