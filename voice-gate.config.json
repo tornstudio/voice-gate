@@ -1,4 +1,4 @@
 {
   "presets": ["en"],
-  "include": ["*.md"]
+  "include": ["*.md", "docs/**/*.md"]
 }

@@ -31,5 +31,5 @@ jobs:
           node-version: '22'
       - run: npm ci
       - run: npm run build
-      # The README is held to the rules the package enforces.
+      # The README and the docs are held to the rules the package enforces.
       - run: node dist/cli.js --format github
