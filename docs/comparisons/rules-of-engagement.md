@@ -53,6 +53,23 @@ studio and another small studio side by side, the comparison is useful and fair.
 Everywhere else, a small competitor gets an archetype description and no name.
 Size asymmetry decides this, never rivalry.
 
+The test is public, so a roundup can be written today. A named agency qualifies
+when two of these three hold:
+
+| | Signal | How it is checked |
+| --- | --- | --- |
+| `a` | They position publicly on the category | Their own site says so, in their own words, on a dated page |
+| `b` | A third party already ranks them in it | An existing listicle or directory naming them for this category |
+| `c` | They have appeared on a real shortlist | The enquiry field in `measurement.md` |
+
+Signals `a` and `b` are checkable this afternoon, which is what makes the
+roundup writable before any enquiry data exists. Signal `c` is the strongest of
+the three and it accrues on its own once the field is live.
+
+An agency naming itself for a category has invited comparison on it. That is the
+whole justification for `a`, and it is why an agency who has stayed quiet about
+a category is left out of the page about it.
+
 **9. Corrections ship in five working days.** Every comparison page carries a
 correction address. A competitor who writes in gets a fix or a reasoned reply
 inside a week, and the page logs the change with its date. Cheap to run, and it

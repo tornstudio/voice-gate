@@ -56,7 +56,22 @@ against the site median, which for a comparison page should be far above it.
 The cheapest measurement in the programme: a single field on every inbound
 enquiry recording which alternatives the buyer is holding. Six weeks of that
 field beats any keyword tool for deciding which comparison to write next, and it
-tells you which peer studios genuinely belong on a shortlist page under rule 8.
+supplies signal `c` in the rule 8 inclusion test.
+
+Deploy it as one required question on the enquiry form and one line in the
+first-call notes:
+
+```text
+Who else are you looking at?  [free text, plus a checkbox list]
+  [ ] Doing it in-house        [ ] A tool we already pay for
+  [ ] A freelancer             [ ] Another studio or agency  → which?
+  [ ] Nothing yet, still reading
+```
+
+The checkboxes map to the alternative types in
+[`segmentation.md`](segmentation.md), so six weeks of answers sort themselves
+into the grid with no analysis. The free-text box is where the peer names come
+from, and a name has to appear three times before it earns a place under rule 8.
 
 Feed it back into [`backlog.md`](backlog.md) each month.
 

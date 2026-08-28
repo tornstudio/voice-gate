@@ -1,4 +1,5 @@
 {
-  "presets": ["en"],
-  "include": ["*.md", "docs/**/*.md"]
+  "presets": ["en", "sv"],
+  "include": ["*.md", "docs/**/*.md"],
+  "readerVoice": ["^\\*\\*.+\\?\\*\\*"]
 }
